@@ -28,3 +28,7 @@ collected_at,handle,display_name,ticker,company,post_created_at,post_text,source
 - 文字列の単純結合でCSVを作らず、利用可能なら言語標準のCSVライター（Pythonなら csv.writer）を使う。UTF-8で保存する。
 - GitHub Actions は japan_thesis_inbox/repair_csv.py を使い、明確に復元できる、引用符なしの複数行 post_text だけを補正してから取り込む。正常なCSVは変更しない。補正が曖昧なCSVは従来の厳格な検証で拒否し、未取込ファイルを保持する。
 - --check と --dry-run は従来どおりファイルを修正しない。Google Sheets の列・重複判定・認証方式は変更しない。
+
+## Quarantine
+
+- 2027-01-01-1723-japan-radar.csv: 未取込・要確認（引用符なし改行によりActions拒否）。japan_thesis_quarantine/2027-01-01/ に移動済み。データは保持。
